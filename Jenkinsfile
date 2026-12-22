@@ -1,6 +1,6 @@
 // Shared file should be added in jenkins settings befor using it shared_ lib repo from Github
 // Full CI process Jenkinsfile for taughtshare-CI
-@Library('shared')
+@Library('Shared')
 pipeline {
     agent any
 
