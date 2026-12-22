@@ -146,10 +146,10 @@ pipeline {
             steps{
                 script{
                     dir('thoughtshare-backend'){
-                        docker_build("taughtshare-backend-beta","${params.BACKEND_DOCKER_TAG}","")
+                        docker_build("taughtshare-backend-beta","${params.BACKEND_DOCKER_TAG}","beast66")
                     }
                     dir('DevOps_app'){
-                        docker_build("taughtshare-frontend-beta","${params.FRONTEND_DOCKER_TAG}","")
+                        docker_build("taughtshare-frontend-beta","${params.FRONTEND_DOCKER_TAG}","beast66")
                     }
                 }
             }
