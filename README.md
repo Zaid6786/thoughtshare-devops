@@ -1,5 +1,19 @@
 # 🚀 ThoughtShare – Full Stack DevOps Project
 
+![ThoughtShare CI/CD Architecture](assets/CI%20CD.png)
+
+**Tech stack used in this project:**
+- **GitHub** (Code)
+- **Docker** (Containerization)
+- **Jenkins** (CI)
+- **OWASP** (Dependency check)
+- **SonarQube** (Quality)
+- **Trivy** (Filesystem Scan)
+- **ArgoCD** (CD)
+- **Redis** (Caching)
+- **AWS EKS** (Kubernetes)
+- **Helm** (Monitoring using Grafana and Prometheus)
+
 A full-stack thought-sharing application built using **Angular**, **Spring Boot 3**, **MySQL**, and **Redis**, integrated with a complete DevOps toolchain for containerization, continuous integration, security analysis, and deployment automation.
 
 This project demonstrates how a modern web application is developed and automated using **Docker**, **Docker Compose**, **Jenkins**, **SonarQube**, **Trivy**, **OWASP Dependency-Check**, **Kubernetes**, **Terraform**, and **GitOps**.
