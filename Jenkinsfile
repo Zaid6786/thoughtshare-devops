@@ -88,7 +88,7 @@ pipeline {
         stage("SonarQube: code quality gates"){
             steps{
                 script{
-                    sonar_code_quality()
+                    sonarqube_code_quality()
                 }
             }
         }
