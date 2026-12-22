@@ -8,6 +8,10 @@ pipeline {
         SONAR_HOME = tool "Sonar" // Need to use the same name that you added in Jenkins settings
     }
 
+    tools {
+        maven 'Maven3'
+    }
+
     parameters {
         string(name: 'FRONTEND_DOCKER_TAG', defaultValue: '', description: 'Setting docker image for latest push ')
         string(name: 'BACKEND_DOCKER_TAG', defaultValue: '', description: 'Setting docker image for latest push ')
