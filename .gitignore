@@ -9,6 +9,9 @@ DevOps_app/node_modules/
 DevOps_app/dist/
 DevOps_app/.angular/
 
+# Terraform provider cache (exceeds GitHub 100 MB file limit)
+terraform/.terraform/
+
 # IDE & OS
 .idea/
 *.iml
