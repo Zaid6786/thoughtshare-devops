@@ -1,6 +1,6 @@
 resource "aws_key_pair" "deployer" {
   key_name   = "terra-automate-key"
-  public_key = file("${path.module}/terra-automate-key.pub")
+  public_key = file("${path.module}/terra-key.pub")
 }
  
 resource "aws_default_vpc" "default" {
@@ -118,7 +118,7 @@ resource "aws_instance" "testistance" {
   }
  
   root_block_device {
-    volume_size = 20
+    volume_size = 25
     volume_type = "gp3"
   }
 }
