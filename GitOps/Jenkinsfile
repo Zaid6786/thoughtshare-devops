@@ -95,29 +95,6 @@ pipeline {
                 }
             }
         }
-
-        stage("Deploy: Kubernetes cluster"){
-            steps{
-                script{
-                    dir('k8s'){
-                        sh '''
-                            kubectl apply -f namespace.yaml
-                            kubectl apply -f persistentVolume.yaml
-                            kubectl apply -f persistentVolumeClaim.yaml
-                            kubectl apply -f mysql.yaml
-                            kubectl apply -f redis.yaml
-                            kubectl apply -f backend.yaml
-                            kubectl apply -f frontend.yaml
-
-                            kubectl rollout status deployment/mysql-deployment -n thoughtshare --timeout=180s
-                            kubectl rollout status deployment/redis-deployment -n thoughtshare --timeout=120s
-                            kubectl rollout status deployment/backend-development -n thoughtshare --timeout=180s
-                            kubectl rollout status deployment/frontend-development -n thoughtshare --timeout=180s
-                        '''
-                    }
-                }
-            }
-        }
     }
   post {
         success {
