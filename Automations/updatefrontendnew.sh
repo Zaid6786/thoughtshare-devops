@@ -2,7 +2,7 @@
 set -e
 
 # Set the Instance ID and path to the .env file
-INSTANCE_ID="${INSTANCE_ID:-}" # Add your instance id here
+INSTANCE_ID="i-03cfd91dc4dcfdf5f" # Add your instance id here
 
 if [ -z "$INSTANCE_ID" ]; then
     echo "INSTANCE_ID is empty; skipping EC2 IP lookup for frontend .env.docker."
