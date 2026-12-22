@@ -159,7 +159,7 @@ pipeline {
     post{
         success{
             archiveArtifacts artifacts: '*.xml,thoughtshare-backend/target/surefire-reports/*.xml', allowEmptyArchive: true, followSymlinks: false
-            build job: "taughtshare-CD", parameters: [ // It will be triggering a new job if it is successfully build (in my case I kept job name as taughtshare-CD)
+            build job: "thoughshare-CD", parameters: [ // It will be triggering a new job if it is successfully build (in my case I kept job name as taughtshare-CD)
                 string(name: 'FRONTEND_DOCKER_TAG', value: "${params.FRONTEND_DOCKER_TAG}"),
                 string(name: 'BACKEND_DOCKER_TAG', value: "${params.BACKEND_DOCKER_TAG}")
             ]
