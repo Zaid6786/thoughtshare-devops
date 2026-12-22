@@ -63,10 +63,23 @@ pipeline {
             }
         }
 
+        stage("Compile Backend") {
+            steps{
+                dir('thoughtshare-backend') {
+                    sh 'mvn clean compile -DskipTests'
+                }
+            }
+        }
+
         stage("SonarQube: Code Analysis") {
             steps{
-                script{
-                    sonarqube_analysis("Sonar","taughtshare","taughtshare") // SonarQubeAPI is the same name that you kept in jenkins settings
+                withSonarQubeEnv('Sonar') {
+                    sh '''
+                        ${SONAR_HOME}/bin/sonar-scanner \
+                        -Dsonar.projectName=taughtshare \
+                        -Dsonar.projectKey=taughtshare \
+                        -Dsonar.java.binaries=thoughtshare-backend/target/classes
+                    '''
                 }
             }
         }
