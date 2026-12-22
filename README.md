@@ -1,6 +1,6 @@
 # 🚀 ThoughtShare – Full Stack DevOps Project
 
-![ThoughtShare CI/CD Architecture](assets/CI%20CD.png)
+![ThoughtShare CI/CD Architecture](Assets/CI_CD.png)
 
 **Tech stack used in this project:**
 - **GitHub** (Code)
