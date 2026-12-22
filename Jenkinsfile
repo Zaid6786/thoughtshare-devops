@@ -43,6 +43,9 @@ pipeline {
         stage("Trivy") {
             steps{
                 script{
+                    dir('backend') {
+                        sh 'mvn dependency:resolve'
+                    }
                     trivy_scan()
                 }
             }
