@@ -154,6 +154,15 @@ pipeline {
                 }
             }
         }
+
+        stage("Docker: Push to Dockerhub"){
+            steps{
+                script{
+                    docker_push("taughtshare-backend-beta","${params.BACKEND_DOCKER_TAG}","beast66")
+                    docker_push("taughtshare-frontend-beta","${params.FRONTEND_DOCKER_TAG}","beast66")
+                }
+            }
+        }
     }
 
     post{
