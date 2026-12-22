@@ -11,6 +11,7 @@ pipeline {
     tools {
         jdk 'JDK21'
         maven 'Maven3'
+        nodejs 'NodeJS'
     }
 
     parameters {
