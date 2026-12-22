@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: beast66/taughtshare-frontend-beta:v2.9
+          image: beast66/taughtshare-frontend-beta:v1
           ports:
             - containerPort: 5173
           env:
