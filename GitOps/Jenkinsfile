@@ -57,75 +57,263 @@ pipeline {
         stage("Git: Code update and push to GitHub"){
             steps{
                 script{
-                    withCredentials([gitUsernamePassword(credentialsId: 'Github-cred', gitToolName: 'Default')]) {
-                        sh '''
-                        echo "Checking repository status: "
-                        git status
-
-                        git config user.name >/dev/null 2>&1 || git config user.name "Jenkins CI"
-                        git config user.email >/dev/null 2>&1 || git config user.email "jenkins@taughtshare.local"
-
-                        echo "Adding changes to git: "
-                        git add .
-
-                        echo "Commiting changes: "
-                        if git diff --cached --quiet; then
-                            echo "No changes to commit."
-                        else
-                            git commit -m "Updated environment variables"
-                            echo "Pushing changes to github: "
-                            git push https://github.com/Zaid6786/thoughtshare-devops.git main
-                        fi
-                    '''
-                    }
+                    git_update(
+                        'Github-cred',
+                        'https://github.com/Zaid6786/thoughtshare-devops.git',
+                        'main',
+                        'Updated environment variables'
+                    )
                 }
             }
         }
     }
-  post {
+    post {
         success {
             script {
-                emailext attachLog: true,
-                from: 'mohammedzaidfs@gmail.com',
-                subject: "taughtshare Application has been updated and deployed - '${currentBuild.result}'",
-                body: """
-                    <html>
-                    <body>
-                        <div style="background-color: #FFA07A; padding: 10px; margin-bottom: 10px;">
-                            <p style="color: black; font-weight: bold;">Project: ${env.JOB_NAME}</p>
-                        </div>
-                        <div style="background-color: #90EE90; padding: 10px; margin-bottom: 10px;">
-                            <p style="color: black; font-weight: bold;">Build Number: ${env.BUILD_NUMBER}</p>
-                        </div>
-                        <div style="background-color: #87CEEB; padding: 10px; margin-bottom: 10px;">
-                            <p style="color: black; font-weight: bold;">URL: ${env.BUILD_URL}</p>
-                        </div>
-                    </body>
-                    </html>
-            """,
-            to: 'mohammedzaidfs@gmail.com',
-            mimeType: 'text/html'
+                emailext(
+                    attachLog: true,
+                    from: 'mohammedzaidfs@gmail.com',
+                    subject: "taughtshare Application has been updated and deployed - '${currentBuild.result}'",
+                    body: """
+<div style="background-color:#f1f5f9;padding:30px 15px;font-family:Arial,sans-serif;">
+
+  <div style="max-width:600px;margin:auto;background-color:#ffffff;
+              border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;">
+
+    <div style="background-color:#0f172a;padding:30px;text-align:center;">
+      <h1 style="color:#ffffff;margin:0;font-size:26px;">
+        🚀 ThoughtShare DevOps
+      </h1>
+      <p style="color:#cbd5e1;font-size:14px;">
+        CI/CD Pipeline Execution Report
+      </p>
+    </div>
+
+    <div style="padding:30px;text-align:center;">
+
+      <div style="background-color:#dcfce7;padding:25px;
+                  border-radius:10px;border:1px solid #86efac;">
+
+        <h2 style="color:#166534;margin:0;">
+          ✅ PIPELINE SUCCESSFUL
+        </h2>
+
+        <p style="color:#15803d;font-size:14px;">
+          Your CI/CD pipeline completed successfully!
+        </p>
+
+      </div>
+
+      <h3 style="text-align:left;color:#0f172a;margin-top:30px;">
+        📊 Build Information
+      </h3>
+
+      <table style="width:100%;border-collapse:collapse;
+                    text-align:left;font-size:14px;">
+
+        <tr style="background-color:#f8fafc;">
+          <td style="padding:14px;"><b>Project Name</b></td>
+          <td style="padding:14px;">${env.JOB_NAME}</td>
+        </tr>
+
+        <tr>
+          <td style="padding:14px;"><b>Build Number</b></td>
+          <td style="padding:14px;">#${env.BUILD_NUMBER}</td>
+        </tr>
+
+        <tr style="background-color:#f8fafc;">
+          <td style="padding:14px;"><b>Build Status</b></td>
+          <td style="padding:14px;color:#16a34a;">
+            <b>${currentBuild.result}</b>
+          </td>
+        </tr>
+
+      </table>
+
+      <div style="margin-top:35px;">
+
+        <a href="${env.BUILD_URL}"
+           style="background-color:#2563eb;color:#ffffff;
+                  padding:14px 24px;text-decoration:none;
+                  border-radius:8px;display:inline-block;
+                  font-size:14px;font-weight:bold;margin:5px;">
+          🔍 View Build Details
+        </a>
+
+        <a href="${env.BUILD_URL}console"
+           style="background-color:#0f172a;color:#ffffff;
+                  padding:14px 24px;text-decoration:none;
+                  border-radius:8px;display:inline-block;
+                  font-size:14px;font-weight:bold;margin:5px;">
+          📋 Console Logs
+        </a>
+
+      </div>
+
+      <p style="font-size:13px;color:#64748b;margin-top:25px;">
+        All pipeline stages completed successfully.
+        View the build dashboard for execution details.
+      </p>
+
+    </div>
+
+    <div style="background-color:#f8fafc;padding:20px;text-align:center;">
+      <p style="color:#64748b;font-size:12px;margin:0;">
+        ⚙️ Automated Notification | Jenkins CI/CD
+      </p>
+      <p style="color:#94a3b8;font-size:12px;margin-top:8px;">
+        ThoughtShare DevOps Pipeline 🚀
+      </p>
+    </div>
+
+  </div>
+</div>
+""",
+                    to: 'mohammedzaidfs@gmail.com',
+                    mimeType: 'text/html'
+                )
             }
         }
+
         failure {
             script {
-                emailext attachLog: true,
-                from: 'mohammedzaidfs@gmail.com',
-                subject: "taughtshare Application build failed - '${currentBuild.result}'",
-                body: """
-                    <html>
-                    <body>
-                        <div style="background-color: #FFA07A; padding: 10px; margin-bottom: 10px;">
-                            <p style="color: black; font-weight: bold;">Project: ${env.JOB_NAME}</p>
-                        </div>
-                        <div style="background-color: #90EE90; padding: 10px; margin-bottom: 10px;">
-                            <p style="color: black; font-weight: bold;">Build Number: ${env.BUILD_NUMBER}</p>
-                        </div>
-                    </body>
-                    </html>
-            """,
-            to: 'mohammedzaidfs@gmail.com',
-            mimeType: 'text/html'
+                emailext(
+                    attachLog: true,
+                    from: 'mohammedzaidfs@gmail.com',
+                    subject: "taughtshare Application build failed - '${currentBuild.result}'",
+                    body: """
+<div style="background-color:#f1f5f9;padding:30px 15px;font-family:Arial,sans-serif;">
+
+  <div style="max-width:600px;margin:auto;background-color:#ffffff;
+              border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;">
+
+    <!-- HEADER -->
+    <div style="background-color:#0f172a;padding:30px;text-align:center;">
+
+      <h1 style="color:#ffffff;margin:0;font-size:26px;">
+        🚀 ThoughtShare DevOps
+      </h1>
+
+      <p style="color:#cbd5e1;font-size:14px;">
+        CI/CD Pipeline Execution Report
+      </p>
+
+    </div>
+
+    <!-- FAILURE BANNER -->
+    <div style="padding:30px;text-align:center;">
+
+      <div style="background-color:#fee2e2;padding:25px;
+                  border-radius:10px;border:1px solid #fca5a5;">
+
+        <h2 style="color:#991b1b;margin:0;">
+          ❌ PIPELINE FAILED
+        </h2>
+
+        <p style="color:#b91c1c;font-size:14px;">
+          Your Jenkins CI/CD pipeline encountered an error.
+        </p>
+
+        <p style="color:#991b1b;font-size:13px;">
+          Please review the build logs to identify and resolve the issue.
+        </p>
+
+      </div>
+
+      <!-- BUILD INFORMATION -->
+      <h3 style="text-align:left;color:#0f172a;margin-top:30px;">
+        📊 Build Information
+      </h3>
+
+      <table style="width:100%;border-collapse:collapse;
+                    text-align:left;font-size:14px;">
+
+        <tr style="background-color:#f8fafc;">
+          <td style="padding:14px;"><b>Project Name</b></td>
+          <td style="padding:14px;">${env.JOB_NAME}</td>
+        </tr>
+
+        <tr>
+          <td style="padding:14px;"><b>Build Number</b></td>
+          <td style="padding:14px;">#${env.BUILD_NUMBER}</td>
+        </tr>
+
+        <tr style="background-color:#f8fafc;">
+          <td style="padding:14px;"><b>Build Status</b></td>
+          <td style="padding:14px;color:#dc2626;">
+            <b>${currentBuild.result}</b>
+          </td>
+        </tr>
+
+      </table>
+
+      <!-- FAILURE ALERT -->
+      <div style="background-color:#fff7ed;
+                  border-left:4px solid #f97316;
+                  padding:18px;margin-top:25px;
+                  text-align:left;border-radius:6px;">
+
+        <h3 style="color:#9a3412;margin:0;font-size:15px;">
+          ⚠️ Attention Required
+        </h3>
+
+        <p style="color:#9a3412;font-size:13px;line-height:1.7;">
+          The pipeline did not complete successfully.
+          Review the Jenkins console output to determine
+          which stage failed and what corrective action is needed.
+        </p>
+
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div style="margin-top:35px;">
+
+        <a href="${env.BUILD_URL}"
+           style="background-color:#2563eb;color:#ffffff;
+                  padding:14px 24px;text-decoration:none;
+                  border-radius:8px;display:inline-block;
+                  font-size:14px;font-weight:bold;margin:5px;">
+          🔍 View Build Details
+        </a>
+
+        <a href="${env.BUILD_URL}console"
+           style="background-color:#dc2626;color:#ffffff;
+                  padding:14px 24px;text-decoration:none;
+                  border-radius:8px;display:inline-block;
+                  font-size:14px;font-weight:bold;margin:5px;">
+          📋 View Error Logs
+        </a>
+
+      </div>
+
+      <p style="font-size:13px;color:#64748b;
+                margin-top:25px;line-height:1.6;">
+        Check the console logs for detailed error information
+        before restarting the pipeline.
+      </p>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div style="background-color:#f8fafc;
+                padding:20px;text-align:center;">
+
+      <p style="color:#64748b;font-size:12px;margin:0;">
+        ⚙️ Automated Notification | Jenkins CI/CD
+      </p>
+
+      <p style="color:#94a3b8;font-size:12px;margin-top:8px;">
+        ThoughtShare DevOps Pipeline 🚀
+      </p>
+
+    </div>
+
+  </div>
+</div>
+""",
+                    to: 'mohammedzaidfs@gmail.com',
+                    mimeType: 'text/html'
+                )
             }
         }
     }

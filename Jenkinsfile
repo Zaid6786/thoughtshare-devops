@@ -66,23 +66,21 @@ pipeline {
         }
 
         stage("Compile Backend") {
-            steps{
-                dir('thoughtshare-backend') {
-                    sh 'mvn clean compile -DskipTests'
+            steps {
+                script {
+                    compile_backend('thoughtshare-backend', 'mvn clean compile -DskipTests')
                 }
             }
         }
 
         stage("SonarQube: Code Analysis") {
-            steps{
-                withSonarQubeEnv('Sonar') {
-                    sh '''
-                        ${SONAR_HOME}/bin/sonar-scanner \
-                        -Dsonar.projectName=taughtshare \
-                        -Dsonar.projectKey=taughtshare \
-                        -Dsonar.java.binaries=thoughtshare-backend/target/classes
-                    '''
-                }
+            steps {
+                sonarqube_analysis(
+                    'Sonar',
+                    'taughtshare',
+                    'taughtshare',
+                    'thoughtshare-backend/target/classes'
+                )
             }
         }
 
@@ -94,50 +92,28 @@ pipeline {
             }
         }
 
-        stage("Exporting envirnment variables"){
-            parallel{
-                stage("Backend env setup"){
-                    steps{
-                        script{
-                            dir("Automations"){
-                                sh "bash updatebackendnew.sh"
-                            }
-                        }
-                    }
-                }
-
-                stage("Frontend env setup"){
-                    steps{
-                        script{
-                            dir("Automations"){
-                                sh "bash updatefrontendnew.sh"
-                            }
-                        }
-                    }
+        stage("Exporting environment variables") {
+            steps {
+                script {
+                    export_env(
+                        'Automations',
+                        'updatebackendnew.sh',
+                        'Automations',
+                        'updatefrontendnew.sh'
+                    )
                 }
             }
         }
 
-        stage("Automated Tests"){
-            parallel{
-                stage("Backend Unit Tests"){
-                    steps{
-                        script{
-                            dir("thoughtshare-backend"){
-                                sh "mvn -B test"
-                            }
-                        }
-                    }
-                }
-
-                stage("Frontend Build & Tests"){
-                    steps{
-                        script{
-                            dir("DevOps_app"){
-                                sh "npm ci --no-audit --no-fund && npm run build && npm test -- --watch=false"
-                            }
-                        }
-                    }
+        stage("Automated Tests") {
+            steps {
+                script {
+                    automated_tests(
+                        'thoughtshare-backend',
+                        'mvn -B test',
+                        'DevOps_app',
+                        'npm ci --no-audit --no-fund && npm run build && npm test -- --watch=false'
+                    )
                 }
             }
         }
